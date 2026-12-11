@@ -1,0 +1,64 @@
+.preloader:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 18px;
+  padding: 20px;
+  background: radial-gradient(circle at 50% 45%, var(--color-card) 8%, var(--color-page) 55%);
+  color: var(--color-brand-dark);
+  font-weight: 650;
+  text-align: center;
+}
+
+.preloader[aria-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(108px, 28vmin, 144px);
+  aspect-ratio: 1;
+}
+
+.loading-mark::before {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--color-accent-background);
+  border-top-color: var(--color-brand-accent);
+  border-right-color: var(--color-brand);
+  border-radius: 50%;
+  content: "";
+}
+
+.loading-mark img {
+  display: block;
+  width: 68%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preloader {
+    transition: opacity 280ms var(--motion-ease), visibility 280ms;
+  }
+
+  .loading-mark::before { animation: loader-spin 920ms linear infinite; }
+  .loading-mark img { animation: loader-logo-in 320ms var(--motion-ease) both; }
+  .preloader[aria-hidden="true"] .loading-mark::before { animation-play-state: paused; }
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(1turn); }
+}
+
+@keyframes loader-logo-in {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}

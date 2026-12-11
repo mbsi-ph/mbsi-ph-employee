@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>MBSI Profile Card</title>
+  <link rel="icon" type="image/png" href="assets/img/company/MBSI-LOGO.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/colors.css">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/preloader.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <link rel="stylesheet" href="assets/css/employee.css">
+  <link rel="stylesheet" href="assets/css/company.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js" defer></script>
+  <script src="components/profile-card.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <div id="startup-status" class="preloader" role="status">
+      <div class="loading-mark" aria-hidden="true">
+        <img src="assets/img/company/MBSI-LOGO.webp" width="88" height="88" alt="">
+      </div>
+      <span>Loading profile…</span>
+    </div>
+    <div id="app" class="profile-app" v-cloak>
+      <section v-if="!employee || !company" class="profile-status" aria-labelledby="status-company">
+        <div class="profile-status-content">
+          <img src="assets/img/company/MBSI-LOGO.webp" alt="" width="88" height="88">
+          <h1 id="status-company">Millennium Business Services Inc</h1>
+          <p role="status">{{ message }}</p>
+        </div>
+      </section>
+
+      <article v-else class="card" :aria-label="employee.name + ' profile card'" @click="flipCard"
+        @pointermove="movePointerGlow" @pointerleave="hidePointerGlow" @wheel.passive="hidePointerGlow" v-cloak>
+        <transition name="flip" mode="out-in" appear
+          appear-from-class="card-appear-from"
+          appear-active-class="card-appear-active">
+          <div :key="companySide" class="card-face" :class="{ 'company-face': companySide }">
+            <div class="background-glow" aria-hidden="true"></div>
+            <div class="pointer-glow" aria-hidden="true"></div>
+            <header class="card-header">
+              <div class="brand">
+                <img v-if="companyLogo" class="company-logo" :src="companyLogo" alt="" @error="companyLogo = ''">
+                <span class="company-wordmark">{{ company.name }}</span>
+              </div>
+            </header>
+
+            <div v-if="!companySide" class="profile-contact">
+              <section class="employee-heading" aria-labelledby="employee-name">
+                <div class="avatar-frame">
+                  <img v-if="employeePhoto" class="avatar" :src="employeePhoto" alt="" @error="showDefaultAvatar">
+                  <span v-else class="avatar initials" aria-hidden="true">{{ initials }}</span>
+                </div>
+                <div>
+                  <h1 id="employee-name">{{ employee.name }}</h1>
+                  <p class="position">{{ employee.position }}</p>
+                </div>
+              </section>
+
+              <section class="employee" aria-labelledby="contact-title">
+                <h2 id="contact-title">Contact</h2>
+                <dl class="contact">
+                  <div v-if="employee.email">
+                    <dt><i class="bi bi-envelope" aria-hidden="true"></i> Email</dt>
+                    <dd><a :href="'mailto:' + employee.email">{{ employee.email }}</a></dd>
+                  </div>
+                  <div v-if="employee.mobile">
+                    <dt><i class="bi bi-phone" aria-hidden="true"></i> Mobile</dt>
+                    <dd><a :href="phoneLink(employee.mobile)">{{ employee.mobile }}</a></dd>
+                  </div>
+                  <div v-if="employee.trunk">
+                    <dt><i class="bi bi-telephone" aria-hidden="true"></i> Trunk line</dt>
+                    <dd><a :href="phoneLink(employee.trunk)">{{ employee.trunk }}</a></dd>
+                  </div>
+                </dl>
+              </section>
+            </div>
+            <section v-else class="company" aria-labelledby="company-name">
+              <div class="company-intro">
+                <h2 id="company-name">Learn More</h2>
+                <p v-if="company.company" class="company-description">{{ company.company }}</p>
+
+                <address v-if="company.address" class="company-address">
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  <span>{{ company.address }}</span>
+                </address>
+
+                <ul v-if="companyLinks.length" class="company-links" aria-label="Company links">
+                  <li v-for="(link, index) in companyLinks" :key="index">
+                    <a :href="link.url" :class="{ 'social-link': link.isSocial }">
+                      <i class="bi" :class="link.icon" aria-hidden="true"></i>
+                      <span>{{ link.name }}</span>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div v-if="services.length" class="company-services">
+                <h3><i class="bi bi-briefcase" aria-hidden="true"></i> Services</h3>
+                <ul class="services" role="list">
+                  <li v-for="(service, index) in services" :key="index">
+                    <i class="bi service-badge" :class="service.icon || 'bi-arrow-right'" aria-hidden="true"></i>
+                    <span class="service-details">
+                      <strong>{{ service.name }}</strong>
+                      <span v-if="service.description" class="service-description">{{ service.description }}</span>
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </transition>
+
+        <div class="card-controls">
+          <button class="flip-button" type="button" @click.stop="flipCard()">
+            <i class="bi bi-arrow-repeat" aria-hidden="true"></i>
+            <span>Click anywhere to flip</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </main>
+  <noscript><style>#startup-status, #app { display: none; }</style>Enable JavaScript to view this profile.</noscript>
+</body>
+</html>

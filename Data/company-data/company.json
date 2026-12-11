@@ -1,0 +1,38 @@
+{
+  "name": "Millennium Business Services Inc",
+  "company": "Business services in accounting, payroll, tax, and finance.",
+  "address": "22/F 139 Corporate Center, 139 Valero Street, Salcedo Village, Makati City 1227, Philippines",
+  "logo": "assets/img/company/MBSI-LOGO.webp",
+  "links": [
+    {
+      "name": "Website",
+      "url": "https://example.com/"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://example.com/?link=facebook"
+    }
+  ],
+  "services": [
+    {
+      "name": "Accounting",
+      "icon": "bi-journal-text",
+      "description": "General accounting, payables, and receivables."
+    },
+    {
+      "name": "Payroll",
+      "icon": "bi-wallet2",
+      "description": "Payroll computation and statutory reporting."
+    },
+    {
+      "name": "Tax",
+      "icon": "bi-receipt",
+      "description": "Tax reporting and compliance support."
+    },
+    {
+      "name": "Finance",
+      "icon": "bi-graph-up-arrow",
+      "description": "Financial analysis and reporting."
+    }
+  ]
+}

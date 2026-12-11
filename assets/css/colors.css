@@ -1,0 +1,25 @@
+:root {
+  --color-page: #f4f7fb;
+  --color-page-facet: rgb(29 111 165 / 6%);
+  --color-page-glow: rgb(45 156 219 / 14%);
+  --color-page-gold-glow: rgb(197 139 31 / 15%);
+  --color-pointer-glow: rgb(255 255 255 / 48%);
+  --color-grid-dot: rgb(0 60 143 / 20%);
+  --color-grid-gold-dot: rgb(197 139 31 / 32%);
+  --color-grid-dot-on-brand: rgb(255 255 255 / 25%);
+  --color-card: #ffffff;
+  --color-page-sweep: rgb(226 237 248 / 78%);
+  --color-text: #172033;
+  --color-muted: #526078;
+  --color-border: #dce5ef;
+  --color-brand: #003c8f;
+  --color-card-wave: #155fa8;
+  --color-card-wave-light: #2d9cdb;
+  --color-mobile-art-shade: rgb(11 47 91 / 43%);
+  --color-mobile-divider: rgb(255 255 255 / 23%);
+  --color-brand-dark: #0b2f5b;
+  --color-brand-accent: #c58b1f;
+  --color-on-brand: #ffffff;
+  --color-accent-background: #e2edf8;
+  --color-profile-shadow: rgb(11 47 91 / 17%);
+}
